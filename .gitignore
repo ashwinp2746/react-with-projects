@@ -1,0 +1,4 @@
+create-react-components/node_modules
+react-app/node_modules
+tailwindcss/node_modules
+projects/todo-app/node_modules
