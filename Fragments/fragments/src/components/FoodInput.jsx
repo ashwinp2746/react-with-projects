@@ -1,14 +1,16 @@
 import styles from "./FoodInput.module.css";
 
-function FoodInput({handleChange}) {
+function FoodInput({handleKeyDown}) {
     
   return (
-    <input
-      type="text"
-      placeholder="Enter Food Item"
-      className={styles.foodInput}
-      onChange={handleChange}
-    />
+    <>
+      <input
+        type="text"
+        placeholder="Enter Food Item"
+        className={styles.foodInput}
+        onKeyDown={handleKeyDown}
+      />
+    </>
   );
 }
 

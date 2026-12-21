@@ -1,3 +1,4 @@
+import { useState } from "react";
 import Container from "./components/Container";
 import ErrorMsg from "./components/ErrorMsg";
 import FoodInput from "./components/FoodInput";
@@ -5,7 +6,15 @@ import FoodItems from "./components/FoodItems";
 
 function App() {
   // let foodItems = []
-  let foodItems = ["Dal", "egg", "roti", "idli"];
+
+  // let textStateArr = useState("Food Item Entered by user");
+  // let textToShow = textStateArr[0];
+  // let setTextState = textStateArr[1];
+
+  //destructure
+  let [textToShow, setTextState] = useState("Food Item Entered by user");
+  let [foodItems, setFoodItems] = useState(["Dal", "egg", "roti", "idli"]);
+  // console.log(`Current Value Of textState:${textToShow}`)
 
   //It changes the whole ui to No food
   //IF-ELse method
@@ -13,9 +22,21 @@ function App() {
   //   return <h3>No food</h3>;
   // }
 
-  const handleOnClick = (event) =>{
-    console.log(event.target.value)
-  }
+  // const handleOnChange = (event) =>{
+  //   console.log(event.target.value)
+  //   setTextState(event.target.value);
+  // }
+
+  const onKeyDown = (event) => {
+    if (event.key === "Enter") {
+      let newFoodItem = event.target.value;
+      event.target.value = "";
+      let newItems = [...foodItems, newFoodItem];
+      setFoodItems(newItems);
+      console.log(event);
+      console.log(`Food Bought ${newFoodItem}`);
+    }
+  };
 
   return (
     <>
@@ -46,7 +67,7 @@ function App() {
       </ul> */}
 
         <ErrorMsg items={foodItems} />
-        <FoodInput handleChange={handleOnClick}/>
+        <FoodInput handleKeyDown={onKeyDown} />
         <FoodItems items={foodItems} />
       </Container>
 
