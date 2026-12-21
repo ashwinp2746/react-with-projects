@@ -1,13 +1,15 @@
 import TodoItem from "./TodoItem";
 
-function TodoItems({todoItems}) {
+function TodoItems({ todoItems, onDeleteClick }) {
   return (
     <>
       <div className="flex flex-row grid grid-cols-8 gap-4">
-        {todoItems.map((items) => (
+        {todoItems.map((item) => (
           <TodoItem
-            todoDate={items.duedate}
-            todoName={items.name}
+            key={item.name}
+            todoDate={item.dueDate}
+            todoName={item.name}
+            onDeleteClick={onDeleteClick}
           ></TodoItem>
         ))}
       </div>
