@@ -1,50 +1,60 @@
-import { useState } from "react";
+import { useState , useRef} from "react";
 import style from "./AddTodo.module.css";
 import { MdAddBox } from "react-icons/md";
 
 function AddTodo({ onButtonClick }) {
-  let [todoName, setTodoName] = useState("");
-  let [todoDate, setTodoDate] = useState("");
+  let todoNameRef = useRef();
+  let todoDateRef = useRef();
 
-  const handleNameChange = (event) => {
-    setTodoName(event.target.value);
-  };
+  // let [todoName, setTodoName] = useState("");
+  // let [todoDate, setTodoDate] = useState("");
 
-  const handlDateChange = (event) => {
-    setTodoDate(event.target.value);
-  };
+  // const handleNameChange = (event) => {
+  //   setTodoName(event.target.value);
+  // };
+
+  // const handlDateChange = (event) => {
+  //   setTodoDate(event.target.value);
+  // };
 
   const handleButton = (event) => {
     console.log(event)
-    //it prevent the default behaviour of form and ans data stay as it is in the form so we can handle the data on own
+    //it prevent the default behaviour of form and the data stay as it is in the form so we can handle the data on our own
     event.preventDefault();
-    onButtonClick(todoName, todoDate);
-    setTodoName("");
-    setTodoDate("");
+    let todoName = todoNameRef.current.value;
+    let todoDate = todoDateRef.current.value;
+    todoNameRef.current.value = "";
+    todoDateRef.current.value = "";
+    onButtonClick(todoName,todoDate)
+    // onButtonClick(todoName, todoDate);
+    // setTodoName("");
+    // setTodoDate("");
   };
 
   return (
     <>
-    {/**when form submit then it send the data to server by default and reload the page */}
+      {/**when form submit then it send the data to server by default and reload the page */}
       <form
         className="flex flex-row grid grid-cols-8 gap-4"
         onSubmit={handleButton}
       >
         <div className="col-span-4 p-4">
           <input
-            value={todoName}
             className={`${style["inpt"]} border-2 rounded`}
             type="text"
             placeholder="Enter Todo Here"
-            onChange={handleNameChange}
+            ref={todoNameRef}
+            // value={todoName}
+            // onChange={handleNameChange}
           />
         </div>
         <div className="col-span-2 p-4">
           <input
             type="date"
             className={`${style["inpt"]} border-2 rounded`}
-            onChange={handlDateChange}
-            value={todoDate}
+            ref={todoDateRef}
+            // onChange={handlDateChange}
+            // value={todoDate}
           />
         </div>
         <div className="col-span-2 p-4">
