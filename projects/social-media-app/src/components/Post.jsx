@@ -9,7 +9,6 @@ const Post = ({ post }) => {
   return (
     <>
       <div className="card post-card" style={{ width: "30rem" }}>
-        <img src="..." className="card-img-top" alt="..." />
         <div className="card-body">
           <h5 className="card-title">
             {post.title}
@@ -24,7 +23,7 @@ const Post = ({ post }) => {
             <span className="badge text-bg-primary hashtag" key={index}>{tag}</span>
           ))}
           <div className="alert alert-success reaction" role="alert">
-            This post is reacted by {post.reactions} people
+            This post is reacted by {post.reactions.likes} people
           </div>
         </div>
       </div>
