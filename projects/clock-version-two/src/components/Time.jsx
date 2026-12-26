@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 
 let Time = () => {
   const [time, setTime] = useState(new Date());
+  // console.log("current time painted")
 
   useEffect(() => {
     console.log("Interval start");

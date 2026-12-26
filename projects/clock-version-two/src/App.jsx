@@ -4,6 +4,8 @@ import Time from "./components/TIme";
 
 
 function App(){
+  console.log("App running");
+  
   return(
     <div className="text-center">
       <ClockHeading />
