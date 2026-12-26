@@ -1,4 +1,4 @@
-import { createContext, useReducer } from "react";
+import { createContext, useCallback, useReducer } from "react";
 
 export const PostListContext = createContext({
   postList: [],
@@ -51,7 +51,7 @@ const PostListProvider = ({ children }) => {
     dispatchPostList(addPostsAction);
   };
 
-  const deletePost = (postId) => {
+  const deletePost = useCallback((postId) => {
     const deleteAction = {
       type: "DELETE_POST",
       payload: {
@@ -60,7 +60,11 @@ const PostListProvider = ({ children }) => {
     };
 
     dispatchPostList(deleteAction);
-  };
+  } , [dispatchPostList]);
+
+  //if arr is pass as props then it can use useMemo for expensive calucations
+  // const arr = [5,4,6,7,2,1];
+  // const sortArr = useMemo(() => arr.sort() , [arr])
 
   return (
     <PostListContext.Provider
